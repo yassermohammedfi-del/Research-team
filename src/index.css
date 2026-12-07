@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-paper: #FAFAFA;
+  --color-paper-elevated: #FFFFFF;
+  --color-paper-muted: #F2F2F3;
+  --color-ink: #141416;
+  --color-ink-muted: #52525B;
+  --color-accent: #141416;
+  --color-stone-accent: #78716C;
+  --color-border-hair: #E4E4E7;
+
+  --font-display: "Cairo", "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #111113;
+    color: #F4F4F5;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Precision timeline range slider */
+input[type="range"].chronology-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].chronology-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #E4E4E7;
+  border-radius: 999px;
+}
+
+html.dark input[type="range"].chronology-slider::-webkit-slider-runnable-track {
+  background: #2D2D32;
+}
+
+input[type="range"].chronology-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #141416;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+html.dark input[type="range"].chronology-slider::-webkit-slider-thumb {
+  background: #F4F4F5;
+  border-color: #111113;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
