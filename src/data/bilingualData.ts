@@ -76,40 +76,16 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
   hiddenBuiltInBlocks: [],
   students: [
     {
-      id: 'stu-ziad',
+      id: 'stu-abdallah',
       name: {
-        en: 'Ziad Amr Mounir Ahmed',
-        ar: 'زياد عمرو منير أحمد',
+        en: 'Abdallah Rasem El-Hadidy El-Morsy',
+        ar: 'عبدالله راسم الحديدي المرسي',
       },
       role: {
-        en: 'Historical Computing & Processor Timeline Lead',
-        ar: 'إعداد التوثيق التاريخي والجدول الزمني لتطور المعالجات',
+        en: 'Evolution of Computers & Processors Lead (Chapter 1)',
+        ar: 'تطور الحواسيب والمعالجات منذ الأربعينيات حتى اليوم (الفصل الأول)',
       },
       assignedChapterId: 1,
-    },
-    {
-      id: 'stu-mostafa',
-      name: {
-        en: 'Mostafa Osama Nabil Farid El-Dakroury',
-        ar: 'مصطفى أسامة نبيل فريد الدكروري',
-      },
-      role: {
-        en: 'Semiconductor Physics & Moore’s Law Analysis Lead',
-        ar: 'تحليل تيارات التسرب وتبديد الحرارة ومنحنى قانون مور الفعلي',
-      },
-      assignedChapterId: 2,
-    },
-    {
-      id: 'stu-yasser',
-      name: {
-        en: 'Yasser Mohamed Gomaa Mahmoud',
-        ar: 'ياسر محمد جمعه محمود',
-      },
-      role: {
-        en: 'Cloud Growth, IEA Data & Field Survey Lead',
-        ar: 'دراسة نمو الخدمات الرقمية (2010–2025) وتحليل الاستطلاع الميداني',
-      },
-      assignedChapterId: 3,
     },
     {
       id: 'stu-eyad',
@@ -118,20 +94,44 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         ar: 'إياد شادي أحمد عبد الدايم',
       },
       role: {
-        en: 'SPECpower_ssj2008 Server Benchmarking Lead',
-        ar: 'إجراء المقارنة الهندسية والكمية للخوادم وفق معيار SPECpower_ssj2008',
+        en: 'Physical Challenges Threatening Moore’s Law Lead (Chapter 2)',
+        ar: 'التحديات الفيزيائية التي تهدد استمرار قانون مور (الفصل الثاني)',
+      },
+      assignedChapterId: 2,
+    },
+    {
+      id: 'stu-ziad',
+      name: {
+        en: 'Ziad Amr Mounir Ahmed',
+        ar: 'زياد عمرو منير أحمد',
+      },
+      role: {
+        en: 'Digital Services Growth & Field Survey Lead (Chapter 3)',
+        ar: 'نمو الخدمات الرقمية واستهلاك الطاقة والاستطلاع (الفصل الثالث)',
+      },
+      assignedChapterId: 3,
+    },
+    {
+      id: 'stu-yasser',
+      name: {
+        en: 'Yasser Mohamed Gomaa Mahmoud',
+        ar: 'ياسر محمد جمعه محمود',
+      },
+      role: {
+        en: '2010 vs. Modern Server Benchmarking Lead (Chapter 4)',
+        ar: 'مقارنة خوادم 2010 بالخوادم الحديثة (الفصل الرابع)',
       },
       assignedChapterId: 4,
     },
     {
-      id: 'stu-abdallah',
+      id: 'stu-mostafa',
       name: {
-        en: 'Abdallah Rasem El-Hadidy El-Morsy',
-        ar: 'عبدالله راسم الحديدي المرسي',
+        en: 'Mostafa Osama Nabil Farid El-Dakroury',
+        ar: 'مصطفى أسامة نبيل فريد الدكروري',
       },
       role: {
-        en: 'GPU/TPU Accelerators & Final Synthesis Lead',
-        ar: 'مقارنة المعالجات المتخصصة GPU وTPU وصياغة الخلاصة البحثية النهائية',
+        en: 'Specialized Accelerators GPU & TPU Lead (Chapter 5)',
+        ar: 'المعالجات المتخصصة GPU وTPU والتقرير الموجز (الفصل الخامس)',
       },
       assignedChapterId: 5,
     },
@@ -142,11 +142,11 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
       route: '/chapter/1',
       shortLabel: {
         en: 'Processor Evolution',
-        ar: 'تطور المعالجات',
+        ar: 'تطور الحواسيب',
       },
       title: {
         en: 'Chapter 1: Evolution of Computers & Processors (1940s to Present)',
-        ar: 'المحور الأول: تطور الحواسيب والمعالجات منذ الأربعينيات حتى اليوم',
+        ar: 'الفصل الأول: تطور الحواسيب والمعالجات منذ الأربعينيات حتى اليوم',
       },
       officialQuestion: {
         en: 'How did computing hardware evolve from vacuum tubes to integrated circuits and modern processors, and how did energy efficiency per operation change?',
@@ -173,18 +173,18 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: 'Etched modern silicon semiconductor wafer beside a classic ceramic dual-inline IC package.',
         ar: 'مقارنة بصرية بين شريحة سيليكون حديثة متعددة الدوائر ومعالج خزفي كلاسيكي يوضح الفارق في كثافة التكامل.',
       },
-      assignedStudentId: 'stu-ziad',
+      assignedStudentId: 'stu-abdallah',
     },
     {
       id: 2,
       route: '/chapter/2',
       shortLabel: {
         en: "Physical Limits & Moore's Law",
-        ar: 'التحديات الفيزيائية',
+        ar: 'قانون مور والتحديات',
       },
       title: {
         en: "Chapter 2: Physical Challenges Threatening Moore's Law",
-        ar: 'المحور الثاني: التحديات الفيزيائية التي تهدد استمرار قانون مور',
+        ar: 'الفصل الثاني: قانون مور والتحديات الفيزيائية',
       },
       officialQuestion: {
         en: 'Why is transistor miniaturization alone no longer enough to lower server energy consumption at historical rates, and what are the quantum and thermal limits?',
@@ -211,22 +211,22 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: 'Copper heat-pipe server heatsink next to an exposed processor die illustrating thermal density challenges.',
         ar: 'مشتت حراري نحاسي وألمنيومي عالي الكثافة بجوار رقاقة معالج؛ يجسد الحاجة المتصاعدة لتبديد الحرارة الناتجة عن ارتفاع كثافة الترانزستورات.',
       },
-      assignedStudentId: 'stu-mostafa',
+      assignedStudentId: 'stu-eyad',
     },
     {
       id: 3,
       route: '/chapter/3',
       shortLabel: {
         en: 'Digital Growth & Survey',
-        ar: 'مراكز البيانات والاستطلاع',
+        ar: 'الخدمات الرقمية والاستطلاع',
       },
       title: {
-        en: 'Chapter 3: Growth of Digital Services & Data Center Energy Demand',
-        ar: 'المحور الثالث: نمو الخدمات الرقمية واستهلاك الطاقة في مراكز البيانات',
+        en: 'Chapter 3: Growth of Digital Services, Energy Demand & Field Survey',
+        ar: 'الفصل الثالث: الخدمات الرقمية واستهلاك الطاقة والاستطلاع',
       },
       officialQuestion: {
-        en: 'How has the expansion of cloud computing, AI, and smartphones (2010–2025) reshaped data center electricity consumption?',
-        ar: 'كيف يؤثر التوسع في الحوسبة السحابية والذكاء الاصطناعي والهواتف الذكية (2010–2025) على الطلب الكهربائي لمراكز البيانات؟',
+        en: 'How has the expansion of cloud computing, AI, and smartphones (2010–2025) reshaped data center electricity consumption, and what do user survey metrics reveal?',
+        ar: 'كيف يؤثر التوسع في الحوسبة السحابية والذكاء الاصطناعي والهواتف الذكية (2010–2025) على الطلب الكهربائي لمراكز البيانات، وماذا تكشف نتائج الاستطلاع الميداني؟',
       },
       summary: {
         en: 'Analysis of 2010–2025 digital compute drivers backed by International Energy Agency (IEA) data, paired with a live empirical user survey.',
@@ -249,7 +249,7 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: 'Enterprise data center aisle with perforated cooling floor tiles and structured overhead cabling.',
         ar: 'البنية التحتية لمراكز البيانات حيث تجتمع مئات الخوادم المتصلة لتلبية طلبات الحوسبة السحابية والذكاء الاصطناعي.',
       },
-      assignedStudentId: 'stu-yasser',
+      assignedStudentId: 'stu-ziad',
     },
     {
       id: 4,
@@ -260,7 +260,7 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
       },
       title: {
         en: 'Chapter 4: Comparing 2010 Servers vs. Modern Enterprise Servers',
-        ar: 'المحور الرابع: مقارنة خوادم عام 2010 بالخوادم الحديثة',
+        ar: 'الفصل الرابع: مقارنة خوادم 2010 بالخوادم الحديثة',
       },
       officialQuestion: {
         en: 'What are the quantitative and architectural differences in performance, power draw, and performance-per-watt between a 2010 server and a modern server?',
@@ -287,18 +287,18 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: 'Dual-socket 2U enterprise rack servers deployed inside high-density server cabinets.',
         ar: 'خوادم مؤسسية من فئة 2U ثنائية المقبس مثبتة داخل خزائن مراكز البيانات.',
       },
-      assignedStudentId: 'stu-eyad',
+      assignedStudentId: 'stu-yasser',
     },
     {
       id: 5,
       route: '/chapter/5',
       shortLabel: {
-        en: 'GPU, TPU & Synthesis',
-        ar: 'GPU وTPU والخلاصة',
+        en: 'Specialized Accelerators & Summary',
+        ar: 'المعالجات المتخصصة والتقرير',
       },
       title: {
-        en: 'Chapter 5: Specialized Processors (GPU & TPU) & Research Synthesis',
-        ar: 'المحور الخامس: المعالجات المتخصصة GPU وTPU والخلاصة البحثية',
+        en: 'Chapter 5: Specialized Processors (GPU & TPU) & Research Summary',
+        ar: 'الفصل الخامس: المعالجات المتخصصة GPU وTPU والتقرير الموجز',
       },
       officialQuestion: {
         en: 'How do specialized accelerators improve server efficiency after Moore’s Law slowdown, what are their limitations, and what is our final answer to the main research question?',
@@ -309,8 +309,8 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         ar: 'تحليل معماري مقارن بين CPU وGPU وTPU، بيان قيود التكلفة والتبريد والمرونة، وصياغة الخلاصة النهائية للبحث.',
       },
       readingFocus: {
-        en: 'CPU vs. GPU vs. TPU · Engineering Limits · Final Synthesis',
-        ar: 'مقارنة معمارية · قيود الاستخدام · الخلاصة البحثية',
+        en: 'CPU vs. GPU vs. TPU · Engineering Limits · Final Summary',
+        ar: 'مقارنة معمارية · قيود الاستخدام · التقرير الموجز',
       },
       introHeading: {
         en: 'Why Domain-Specific Accelerators Emerged Beyond General Miniaturization',
@@ -318,14 +318,14 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
       },
       introBody: {
         en: 'As automatic voltage-scaling gains plateaued, hardware architects noticed that general-purpose CPUs spend substantial energy on branch prediction, control logic, and cache coherence. GPUs and TPUs reorganize silicon around massive parallelism and systolic matrix arithmetic to dramatically improve operations per watt in AI and scientific workloads—though never as a universal replacement for CPUs.',
-        ar: 'مع تباطؤ المكاسب التلقائية من تصغير الترانزستورات بعد نهاية تحجيم دينارد، اكتشف مهندسو الحوسبة أن جزءًا كبيرًا من طاقة المعالج المركزي (CPU) يُصرف على منطق التحكم وتوقع التفرعات البرمجية. وهنا برزت المعالجات المتخصصة مثل GPU وTPU لإعادة تنظيم السيليكون حول التوازي ومصفوفات الضرب والجمع، مع بقاء الـ CPU أساسيًا للمهام العامة.',
+        ar: 'مع تباطؤ المكاسب التلقائية من تصغير الترانزستور بعد نهاية تحجيم دينارد، اكتشف مهندسو الحوسبة أن جزءًا كبيرًا من طاقة المعالج المركزي (CPU) يُصرف على منطق التحكم وتوقع التفرعات البرمجية. وهنا برزت المعالجات المتخصصة مثل GPU وTPU لإعادة تنظيم السيليكون حول التوازي ومصفوفات الضرب والجمع، مع بقاء الـ CPU أساسيًا للمهام العامة.',
       },
       imageUrl: '/src/assets/images/gpu_tpu_accelerator_1796672224917.jpg',
       imageCaption: {
         en: 'Enterprise compute accelerator card featuring dense anodized heatsink fins and PCIe interconnect.',
         ar: 'وحدة تسريع حاسوبية مصممة للمعالجة المتوازية الكثيفة داخل الخوادم مع مشتت حراري معدني.',
       },
-      assignedStudentId: 'stu-abdallah',
+      assignedStudentId: 'stu-mostafa',
     },
   ],
   customSections: [],
@@ -857,7 +857,6 @@ export const ACCELERATOR_COMPARISON: AcceleratorComparisonRow[] = [
   },
 ];
 
-// Survey canonical values stored on server (Arabic strings) with bilingual UI labels
 export const SURVEY_OPTIONS_BILINGUAL = {
   roles: [
     {value: 'طالب ثانوي', en: 'High School Student', ar: 'طالب ثانوي'},
