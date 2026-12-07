@@ -1,0 +1,463 @@
+{
+  "brandName": "COMPUTING & BEYOND",
+  "officialTitle": {
+    "en": "Moore's Law & Server Energy: Between Processor Efficiency and Rising Compute Demand",
+    "ar": "قانون مور وطاقة الخوادم: بين كفاءة المعالجات والطلب المتزايد على الحوسبة"
+  },
+  "mainQuestion": {
+    "en": "What is the impact of continued processor miniaturization (following Moore's Law) on reducing electrical energy consumption in server hardware?",
+    "ar": "ما أثر استمرار تصغير حجم معالجات الحواسيب (تطبيقًا لقانون مور) على خفض استهلاك الطاقة الكهربائية في أجهزة الخوادم (Servers)؟"
+  },
+  "courseContext": {
+    "en": "Research Project 1 · Programming & Artificial Intelligence · Grade 11 (2026–2027)",
+    "ar": "المشروع الأول · مادة البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا 2026–2027"
+  },
+  "ministryContext": {
+    "en": "Aligned with the Egyptian Ministry of Education Curriculum",
+    "ar": "وفق متطلبات وزارة التربية والتعليم المصرية"
+  },
+  "heroIntro": {
+    "en": "This study investigates the tension between decades of transistor miniaturization—historically described by Moore's Law—and real-world electricity demand in enterprise servers and data centers, where quantum leakage and thermal limits now intersect with surging cloud and AI workloads.",
+    "ar": "تستقصي هذه الدراسة العلاقة المعقدة بين التقدم الهندسي في تصغير الترانزستورات — وفق ما عُرف تاريخيًا بقانون مور — وبين الواقع الفعلي لاستهلاك الطاقة الكهربائية في الخوادم ومراكز البيانات الحديثة، حيث تتقاطع حدود الفيزياء الحرارية والكمية مع التسارع غير المسبوق في الطلب على الحوسبة السحابية والذكاء الاصطناعي."
+  },
+  "heroImageUrl": "/images/hero-server-rack.jpg",
+  "heroImageCaption": {
+    "en": "Enterprise server rack aisle housing high-density dual-socket compute nodes and structured power distribution.",
+    "ar": "ممرات خوادم مؤسسية حديثة تضم وحدات معالجة عالية الكثافة وأنظمة توزيع طاقة وتبريد منظمة."
+  },
+  "objectiveTitle": {
+    "en": "Study Objective",
+    "ar": "الهدف العلمي للدراسة"
+  },
+  "objectiveBody": {
+    "en": "Disentangle energy efficiency per individual computation from total facility electricity consumption, demonstrating why shrinking transistors alone no longer guarantees lower overall server power demand.",
+    "ar": "تفكيك الفرضية الشائعة التي تفترض أن تصغير الترانزستور يؤدي تلقائيًا إلى خفض إجمالي كهرباء مراكز البيانات، عبر التمييز الدقيق بين الكفاءة لكل عملية حسابية والطلب الكلي على الكهرباء."
+  },
+  "methodologyTitle": {
+    "en": "Research Methodology",
+    "ar": "المنهجية والأدوات"
+  },
+  "methodologyBody": {
+    "en": "Combines historical hardware tracing (1940s–2026), Koomey & Dennard scaling physics, IEA energy datasets, standardized SPECpower_ssj2008 server benchmarks, and an empirical student/user survey.",
+    "ar": "يعتمد البحث على التتبع التاريخي للمعالجات منذ الأربعينيات، ومراجعة الأدبيات الفيزيائية (قانون كومي وتحجيم دينارد)، وتحليل تقارير الوكالة الدولية للطاقة (IEA)، ومقارنة قياس SPECpower_ssj2008، إضافة إلى استطلاع ميداني حقيقي."
+  },
+  "hiddenBuiltInBlocks": [],
+  "students": [
+    {
+      "id": "stu-abdallah",
+      "name": {
+        "en": "Abdallah Rasem El-Hadidy El-Morsy",
+        "ar": "عبدالله راسم الحديدي المرسي"
+      },
+      "role": {
+        "en": "Evolution of Computers & Processors Lead (Chapter 1)",
+        "ar": "تطور الحواسيب والمعالجات منذ الأربعينيات حتى اليوم (الفصل الأول)"
+      },
+      "assignedChapterId": 1
+    },
+    {
+      "id": "stu-eyad",
+      "name": {
+        "en": "Eyad Shady Ahmed Abdel-Dayem",
+        "ar": "إياد شادي أحمد عبد الدايم"
+      },
+      "role": {
+        "en": "Physical Challenges Threatening Moore’s Law Lead (Chapter 2)",
+        "ar": "التحديات الفيزيائية التي تهدد استمرار قانون مور (الفصل الثاني)"
+      },
+      "assignedChapterId": 2
+    },
+    {
+      "id": "stu-ziad",
+      "name": {
+        "en": "Ziad Amr Mounir Ahmed",
+        "ar": "زياد عمرو منير أحمد"
+      },
+      "role": {
+        "en": "Digital Services Growth & Field Survey Lead (Chapter 3)",
+        "ar": "نمو الخدمات الرقمية واستهلاك الطاقة والاستطلاع (الفصل الثالث)"
+      },
+      "assignedChapterId": 3
+    },
+    {
+      "id": "stu-yasser",
+      "name": {
+        "en": "Yasser Mohamed Gomaa Mahmoud",
+        "ar": "ياسر محمد جمعه محمود"
+      },
+      "role": {
+        "en": "2010 vs. Modern Server Benchmarking Lead (Chapter 4)",
+        "ar": "مقارنة خوادم 2010 بالخوادم الحديثة (الفصل الرابع)"
+      },
+      "assignedChapterId": 4
+    },
+    {
+      "id": "stu-mostafa",
+      "name": {
+        "en": "Mostafa Osama Nabil Farid El-Dakroury",
+        "ar": "مصطفى أسامة نبيل فريد الدكروري"
+      },
+      "role": {
+        "en": "Specialized Accelerators GPU & TPU Lead (Chapter 5)",
+        "ar": "المعالجات المتخصصة GPU وTPU والتقرير الموجز (الفصل الخامس)"
+      },
+      "assignedChapterId": 5
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "route": "/chapter/1",
+      "shortLabel": {
+        "en": "Processor Evolution",
+        "ar": "تطور الحواسيب"
+      },
+      "title": {
+        "en": "Chapter 1: Evolution of Computers & Processors (1940s to Present)",
+        "ar": "الفصل الأول: تطور الحواسيب والمعالجات منذ الأربعينيات حتى اليوم"
+      },
+      "officialQuestion": {
+        "en": "How did computing hardware evolve from vacuum tubes to integrated circuits and modern processors, and how did energy efficiency per operation change?",
+        "ar": "كيف تطورت مكونات المعالجة من الصمامات المفرغة إلى الدوائر المتكاملة والمعالجات الحديثة، وما أثر ذلك على كفاءة الطاقة لكل عملية؟"
+      },
+      "summary": {
+        "en": "Interactive chronological scrubber across five hardware eras, verified component scales, real processor milestones, and Koomey’s Law energy-per-computation analysis.",
+        "ar": "تتبع المراحل الخمس لهندسة الحوسبة عبر مؤشر زمني تفاعلي، مقارنة أبعاد المكونات والقدرة الحسابية، وتحليل قانون كومي لكفاءة الطاقة لكل كيلوواط ساعة."
+      },
+      "readingFocus": {
+        "en": "Interactive Chronology · Documented Milestones · Koomey’s Law",
+        "ar": "مؤشر زمني تفاعلي · أمثلة موثقة · قانون كومي"
+      },
+      "introHeading": {
+        "en": "From Glass Vacuum Tubes to Billion-Transistor Chiplets",
+        "ar": "مقدمة الفصل: من الصمام الزجاجي إلى المليارات النانومترية"
+      },
+      "introBody": {
+        "en": "Energy efficiency in computing did not begin with modern microprocessors; it emerged through successive physical shifts in how logical bits (0/1) are switched. In a landmark 2011 IEEE Annals study, Jonathan Koomey and colleagues documented that computations per kilowatt-hour doubled roughly every 1.5–1.6 years from the 1940s until ~2000 before slowing as voltage scaling hit physical floors.",
+        "ar": "لم تبدأ رحلة كفاءة الطاقة في الحوسبة مع المعالجات الدقيقة الحديثة، بل انطلقت منذ منتصف القرن العشرين عبر تحولات فيزيائية وهندسية متتابعة في طريقة تمثيل البت المنطقي (0 / 1). وفي دراسة مرجعية نُشرت في دورية IEEE Annals عام 2011، وثّق الباحث جوناثان كومي أن الكفاءة الكهربائية للحوسبة تضاعفت تاريخيًا كل نحو 1.5 إلى 1.6 سنة منذ الأربعينيات حتى مطلع الألفية الجديدة قبل أن تتباطأ لاحقًا."
+      },
+      "imageUrl": "/images/silicon-wafer.jpg",
+      "imageCaption": {
+        "en": "Etched modern silicon semiconductor wafer beside a classic ceramic dual-inline IC package.",
+        "ar": "مقارنة بصرية بين شريحة سيليكون حديثة متعددة الدوائر ومعالج خزفي كلاسيكي يوضح الفارق في كثافة التكامل."
+      },
+      "assignedStudentId": "stu-abdallah"
+    },
+    {
+      "id": 2,
+      "route": "/chapter/2",
+      "shortLabel": {
+        "en": "Physical Limits & Moore's Law",
+        "ar": "قانون مور والتحديات"
+      },
+      "title": {
+        "en": "Chapter 2: Physical Challenges Threatening Moore's Law",
+        "ar": "الفصل الثاني: قانون مور والتحديات الفيزيائية"
+      },
+      "officialQuestion": {
+        "en": "Why is transistor miniaturization alone no longer enough to lower server energy consumption at historical rates, and what are the quantum and thermal limits?",
+        "ar": "لماذا لم يعد تصغير الترانزستور كافيًا وحده لخفض استهلاك الطاقة بنفس الوتيرة، وما حدود الفيزياء الحرارية والكمية؟"
+      },
+      "summary": {
+        "en": "Detailed examination of leakage currents, thermal dissipation, atomic scaling boundaries, the end of Dennard scaling, and theoretical vs. actual Moore's Law trends.",
+        "ar": "شرح تيارات التسرب، تبديد الحرارة، ونهاية تحجيم دينارد، مع مقارنة التوقع النظري لقانون مور بالبيانات الفعلية لعدد الترانزستورات."
+      },
+      "readingFocus": {
+        "en": "Leakage Currents · Thermal Density · Actual Moore Curve",
+        "ar": "تسرب التيار · الكثافة الحرارية · منحنى مور الفعلي"
+      },
+      "introHeading": {
+        "en": "What Moore's Law Actually Is: An Empirical Trend, Not a Law of Physics",
+        "ar": "أولًا: ما هو قانون مور حقًا؟ (اتجاه تاريخي لا قانون فيزيائي)"
+      },
+      "introBody": {
+        "en": "In 1965, Gordon Moore observed that the number of components integrated economically onto a silicon die doubled roughly annually (revised to every two years in 1975). Unlike thermodynamic laws, Moore's Law is a historical industrial cadence—not a physical guarantee that scaling can continue indefinitely without severe thermal and quantum penalties.",
+        "ar": "في عام 1965، لاحظ المهندس غوردون مور أن عدد المكونات التي يمكن نقشها اقتصاديًا على شريحة سيليكون يتضاعف تقريبًا كل عام، ثم عدّل تقديره عام 1975 ليصبح كل نحو عامين. من الضروري علميًا التمييز بين هذا الاتجاه الصناعي وبين قوانين الفيزياء الثابتة؛ فقانون مور ليس قانونًا طبيعيًا يضمن التضاعف إلى الأبد."
+      },
+      "imageUrl": "/images/physics-heatsink.jpg",
+      "imageCaption": {
+        "en": "Copper heat-pipe server heatsink next to an exposed processor die illustrating thermal density challenges.",
+        "ar": "مشتت حراري نحاسي وألمنيومي عالي الكثافة بجوار رقاقة معالج؛ يجسد الحاجة المتصاعدة لتبديد الحرارة الناتجة عن ارتفاع كثافة الترانزستورات."
+      },
+      "assignedStudentId": "stu-eyad"
+    },
+    {
+      "id": 3,
+      "route": "/chapter/3",
+      "shortLabel": {
+        "en": "Digital Growth & Survey",
+        "ar": "الخدمات الرقمية والاستطلاع"
+      },
+      "title": {
+        "en": "Chapter 3: Growth of Digital Services, Energy Demand & Field Survey",
+        "ar": "الفصل الثالث: الخدمات الرقمية واستهلاك الطاقة والاستطلاع"
+      },
+      "officialQuestion": {
+        "en": "How has the expansion of cloud computing, AI, and smartphones (2010–2025) reshaped data center electricity consumption, and what do user survey metrics reveal?",
+        "ar": "كيف يؤثر التوسع في الحوسبة السحابية والذكاء الاصطناعي والهواتف الذكية (2010–2025) على الطلب الكهربائي لمراكز البيانات، وماذا تكشف نتائج الاستطلاع الميداني؟"
+      },
+      "summary": {
+        "en": "Analysis of 2010–2025 digital compute drivers backed by International Energy Agency (IEA) data, paired with a live empirical user survey.",
+        "ar": "دراسة محركات الطلب الرقمي العالمية مدعومة ببيانات الوكالة الدولية للطاقة (IEA)، مع استطلاع ميداني إلكتروني حقيقي ونتائج فورية."
+      },
+      "readingFocus": {
+        "en": "2010–2025 Demand · IEA Benchmarks · Live Survey",
+        "ar": "تحليل 2010–2025 · بيانات IEA · استطلاع حقيقي"
+      },
+      "introHeading": {
+        "en": "Three Demand Drivers Reshaping Global Data Center Power (2010–2025)",
+        "ar": "نمو الخدمات الرقمية بين عامي 2010 و2025: المحركات الثلاثة للطلب الكهربائي"
+      },
+      "introBody": {
+        "en": "Although server efficiency improvements and virtualization helped keep global data center electricity near ~1% of world demand from 2010 to 2020, explosive growth in cloud services, mobile streaming, and generative AI between 2022 and 2025 has sharply accelerated overall facility electricity draw.",
+        "ar": "رغم تحسّن كفاءة الخادم الواحد بين 2010 و2020، فإن القفزة المتسارعة في الحوسبة السحابية والبث عبر الهواتف الذكية والذكاء الاصطناعي التوليدي بين 2022 و2025 بدأت تدفع الطلب الكلي على الكهرباء في مراكز البيانات إلى مستويات متصاعدة."
+      },
+      "imageUrl": "/images/datacenter-corridor.jpg",
+      "imageCaption": {
+        "en": "Enterprise data center aisle with perforated cooling floor tiles and structured overhead cabling.",
+        "ar": "البنية التحتية لمراكز البيانات حيث تجتمع مئات الخوادم المتصلة لتلبية طلبات الحوسبة السحابية والذكاء الاصطناعي."
+      },
+      "assignedStudentId": "stu-ziad"
+    },
+    {
+      "id": 4,
+      "route": "/chapter/4",
+      "shortLabel": {
+        "en": "2010 vs. Modern Servers",
+        "ar": "مقارنة الخوادم"
+      },
+      "title": {
+        "en": "Chapter 4: Comparing 2010 Servers vs. Modern Enterprise Servers",
+        "ar": "الفصل الرابع: مقارنة خوادم 2010 بالخوادم الحديثة"
+      },
+      "officialQuestion": {
+        "en": "What are the quantitative and architectural differences in performance, power draw, and performance-per-watt between a 2010 server and a modern server?",
+        "ar": "ما الفارق الكمي والنوعي في الأداء واستهلاك الطاقة والكفاءة لكل واط بين خادم مؤسسي من عام 2010 وخادم حديث؟"
+      },
+      "summary": {
+        "en": "Verified SPECpower_ssj2008 comparison between Dell PowerEdge R710 (2010) and HPE ProLiant DL380 Gen11 (2023) across nine engineering dimensions.",
+        "ar": "مقارنة موثقة وفق معيار SPECpower_ssj2008 بين Dell PowerEdge R710 (2010) وHPE ProLiant DL380 Gen11 (2023) عبر 9 أبعاد هندسية."
+      },
+      "readingFocus": {
+        "en": "SPECpower_ssj2008 · 4.38× Efficiency Gain · 2U Architecture",
+        "ar": "SPECpower_ssj2008 · كفاءة 4.38× · معمارية الخادم"
+      },
+      "introHeading": {
+        "en": "Controlled Comparison Under SPECpower_ssj2008",
+        "ar": "منهجية الاختيار والمقارنة وفق معيار SPECpower_ssj2008"
+      },
+      "introBody": {
+        "en": "This chapter evaluates two standard 2U dual-socket enterprise servers tested under the same SPECpower_ssj2008 benchmark: the Dell PowerEdge R710 (August 2010) and the HPE ProLiant DL380 Gen11 (February 2023).",
+        "ar": "اعتمد البحث خادمين حقيقيين من فئة 2U ثنائيي المقبس خضعا لنفس الاختبار المعياري SPECpower_ssj2008: خادم Dell PowerEdge R710 (أغسطس 2010) وخادم HPE ProLiant DL380 Gen11 (فبراير 2023)."
+      },
+      "imageUrl": "/images/chapter4-server-chassis.jpg",
+      "imageCaption": {
+        "en": "Dual-socket 2U enterprise rack servers deployed inside high-density server cabinets.",
+        "ar": "خوادم مؤسسية من فئة 2U ثنائية المقبس مثبتة داخل خزائن مراكز البيانات."
+      },
+      "assignedStudentId": "stu-yasser"
+    },
+    {
+      "id": 5,
+      "route": "/chapter/5",
+      "shortLabel": {
+        "en": "Specialized Accelerators & Summary",
+        "ar": "المعالجات المتخصصة والتقرير"
+      },
+      "title": {
+        "en": "Chapter 5: Specialized Processors (GPU & TPU) & Research Summary",
+        "ar": "الفصل الخامس: المعالجات المتخصصة GPU وTPU والتقرير الموجز"
+      },
+      "officialQuestion": {
+        "en": "How do specialized accelerators improve server efficiency after Moore’s Law slowdown, what are their limitations, and what is our final answer to the main research question?",
+        "ar": "كيف تساهم المعالجات المتخصصة في رفع كفاءة الطاقة بعد تباطؤ قانون مور، وما حدودها، وما الإجابة الشاملة عن السؤال البحثي؟"
+      },
+      "summary": {
+        "en": "Architectural comparison of CPU vs. GPU vs. TPU, explicit analysis of cost/flexibility/cooling limits, and final research conclusion.",
+        "ar": "تحليل معماري مقارن بين CPU وGPU وTPU، بيان قيود التكلفة والتبريد والمرونة، وصياغة الخلاصة النهائية للبحث."
+      },
+      "readingFocus": {
+        "en": "CPU vs. GPU vs. TPU · Engineering Limits · Final Summary",
+        "ar": "مقارنة معمارية · قيود الاستخدام · التقرير الموجز"
+      },
+      "introHeading": {
+        "en": "Why Domain-Specific Accelerators Emerged Beyond General Miniaturization",
+        "ar": "لماذا ظهرت المعالجات المتخصصة (Domain-Specific Accelerators)؟"
+      },
+      "introBody": {
+        "en": "As automatic voltage-scaling gains plateaued, hardware architects noticed that general-purpose CPUs spend substantial energy on branch prediction, control logic, and cache coherence. GPUs and TPUs reorganize silicon around massive parallelism and systolic matrix arithmetic to dramatically improve operations per watt in AI and scientific workloads—though never as a universal replacement for CPUs.",
+        "ar": "مع تباطؤ المكاسب التلقائية من تصغير الترانزستور بعد نهاية تحجيم دينارد، اكتشف مهندسو الحوسبة أن جزءًا كبيرًا من طاقة المعالج المركزي (CPU) يُصرف على منطق التحكم وتوقع التفرعات البرمجية. وهنا برزت المعالجات المتخصصة مثل GPU وTPU لإعادة تنظيم السيليكون حول التوازي ومصفوفات الضرب والجمع، مع بقاء الـ CPU أساسيًا للمهام العامة."
+      },
+      "imageUrl": "/images/chapter5-tpu-accelerator.jpg",
+      "imageCaption": {
+        "en": "Enterprise compute accelerator card featuring dense anodized heatsink fins and PCIe interconnect.",
+        "ar": "وحدة تسريع حاسوبية مصممة للمعالجة المتوازية الكثيفة داخل الخوادم مع مشتت حراري معدني."
+      },
+      "assignedStudentId": "stu-mostafa"
+    }
+  ],
+  "customSections": [],
+  "references": [
+    {
+      "id": "ref-intel-history",
+      "title": "Intel History & Microprocessor Timeline (4004, 8086, Pentium)",
+      "publisher": "Intel Corporation",
+      "year": "2024",
+      "url": "https://www.intel.com/content/www/us/en/history/historic-timeline.html",
+      "category": "Intel",
+      "supportsAxis": {
+        "en": "Chapters 1 & 2",
+        "ar": "المحور الأول والثاني"
+      },
+      "annotation": {
+        "en": "Official documentation of early microprocessor launch dates, transistor counts, and process nodes.",
+        "ar": "توثيق تواريخ إطلاق المعالجات الدقيقة الأولى وأعداد الترانزستورات ودقة التصنيع."
+      }
+    },
+    {
+      "id": "ref-ibm-history",
+      "title": "IBM History & Mainframe Evolution (IBM 7090 & System/360)",
+      "publisher": "IBM Archives",
+      "year": "2024",
+      "url": "https://www.ibm.com/history",
+      "category": "IBM",
+      "supportsAxis": {
+        "en": "Chapter 1",
+        "ar": "المحور الأول"
+      },
+      "annotation": {
+        "en": "Archival records detailing the transition from vacuum tubes to discrete transistors and integrated circuits.",
+        "ar": "توثيق الانتقال التاريخي من الصمامات المفرغة إلى الترانزستورات والدوائر المتكاملة في الحواسيب المركزية."
+      }
+    },
+    {
+      "id": "ref-nasa-agc",
+      "title": "Apollo Guidance Computer & Integrated Circuit Adoption",
+      "publisher": "NASA History Office",
+      "year": "2023",
+      "url": "https://www.nasa.gov/history/",
+      "category": "NASA",
+      "supportsAxis": {
+        "en": "Chapter 1",
+        "ar": "المحور الأول"
+      },
+      "annotation": {
+        "en": "Historical reference on how the Apollo program accelerated compact, low-power integrated circuits.",
+        "ar": "مرجع حول دور حاسوب رحلات أبولو في دفع اعتماد الدوائر المتكاملة منخفضة الطاقة والحجم."
+      }
+    },
+    {
+      "id": "ref-ieee-koomey",
+      "title": "Implications of Historical Trends in the Electrical Efficiency of Computing",
+      "publisher": "IEEE Annals of the History of Computing (J. Koomey et al.)",
+      "year": "2011",
+      "url": "https://ieeexplore.ieee.org/document/5440129",
+      "category": "IEEE",
+      "supportsAxis": {
+        "en": "Chapters 1 & 2",
+        "ar": "المحور الأول والثاني"
+      },
+      "annotation": {
+        "en": "Foundational paper defining Koomey’s Law: computations per kWh doubled every ~1.5–1.6 years before slowing post-2000.",
+        "ar": "الدراسة الأساسية التي صاغت قانون كومي لتضاعف العمليات الحسابية لكل كيلوواط ساعة وتباطؤه بعد 2000."
+      }
+    },
+    {
+      "id": "ref-iea-electricity-2024",
+      "title": "Electricity 2024 — Analysis and Forecast to 2026 (Data Centres)",
+      "publisher": "International Energy Agency (IEA)",
+      "year": "2024",
+      "url": "https://www.iea.org/reports/electricity-2024",
+      "category": "IEA",
+      "supportsAxis": {
+        "en": "Chapter 3",
+        "ar": "المحور الثالث"
+      },
+      "annotation": {
+        "en": "Global data center electricity estimates and multi-year demand projections driven by AI workloads.",
+        "ar": "تقديرات استهلاك مراكز البيانات للكهرباء عالميًا ومسار النمو المتوقع مدفوعًا بالذكاء الاصطناعي."
+      }
+    },
+    {
+      "id": "ref-iea-dc",
+      "title": "Data Centres and Data Transmission Networks — Energy Tracking",
+      "publisher": "International Energy Agency (IEA)",
+      "year": "2024",
+      "url": "https://www.iea.org/energy-system/buildings/data-centres-and-data-transmission-networks",
+      "category": "IEA",
+      "supportsAxis": {
+        "en": "Chapter 3",
+        "ar": "المحور الثالث"
+      },
+      "annotation": {
+        "en": "Tracking data center electricity share relative to global demand alongside PUE efficiency trends.",
+        "ar": "تتبع استهلاك مراكز البيانات مقارنة بالطلب الكهربائي العالمي وتأثير تحسينات PUE وكفاءة الخوادم."
+      }
+    },
+    {
+      "id": "ref-spec-overview",
+      "title": "SPECpower_ssj2008 Industry-Standard Server Energy Benchmark",
+      "publisher": "Standard Performance Evaluation Corporation (SPEC)",
+      "year": "2008–2024",
+      "url": "https://www.spec.org/power_ssj2008/",
+      "category": "SPEC",
+      "supportsAxis": {
+        "en": "Chapter 4",
+        "ar": "المحور الرابع"
+      },
+      "annotation": {
+        "en": "Official methodology evaluating server throughput per watt across graduated workload levels (0%–100%).",
+        "ar": "المنهجية الرسمية لقياس أداء الخوادم مقابل استهلاك الواط عبر مستويات حمل من 0% إلى 100%."
+      }
+    },
+    {
+      "id": "ref-spec-results",
+      "title": "Published SPECpower_ssj2008 Results (Dell R710 & HPE DL380 Gen11)",
+      "publisher": "Standard Performance Evaluation Corporation (SPEC)",
+      "year": "2010 / 2023",
+      "url": "https://www.spec.org/power_ssj2008/results/res2010q3/",
+      "category": "SPEC",
+      "supportsAxis": {
+        "en": "Chapter 4",
+        "ar": "المحور الرابع"
+      },
+      "annotation": {
+        "en": "Official published test filings documenting 3,034 ssj_ops/W (2010) and 13,296 ssj_ops/W (2023).",
+        "ar": "السجلات الرسمية المنشورة لنتائج خادم عام 2010 (3,034 ssj_ops/W) وخادم 2023 (13,296 ssj_ops/W)."
+      }
+    },
+    {
+      "id": "ref-nvidia-h100",
+      "title": "NVIDIA H100 Tensor Core GPU Architecture & Technical Specs",
+      "publisher": "NVIDIA Corporation",
+      "year": "2023",
+      "url": "https://www.nvidia.com/en-us/data-center/h100/",
+      "category": "Hardware Docs",
+      "supportsAxis": {
+        "en": "Chapter 5",
+        "ar": "المحور الخامس"
+      },
+      "annotation": {
+        "en": "Official architecture and thermal design power specifications (350W PCIe / up to 700W SXM).",
+        "ar": "الوثائق الرسمية لمواصفات معالجات GPU في مراكز البيانات وقدرة التصميم الحراري (350W–700W)."
+      }
+    },
+    {
+      "id": "ref-google-tpu",
+      "title": "Cloud TPU System Architecture (TPU v4 & TPU v5p)",
+      "publisher": "Google Cloud Documentation",
+      "year": "2024",
+      "url": "https://cloud.google.com/tpu/docs/system-architecture-tpu-vm",
+      "category": "Hardware Docs",
+      "supportsAxis": {
+        "en": "Chapter 5",
+        "ar": "المحور الخامس"
+      },
+      "annotation": {
+        "en": "Official architectural documentation for Google TPU systolic arrays, power envelopes, and liquid cooling.",
+        "ar": "الوثائق المعمارية الرسمية لوحدات معالجة التنسورات (Systolic Arrays) ومتطلبات الطاقة والتبريد."
+      }
+    }
+  ],
+  "updatedAt": "2026-12-07T00:00:00.000Z"
+}

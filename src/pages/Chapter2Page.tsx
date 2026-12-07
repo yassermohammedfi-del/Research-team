@@ -30,13 +30,20 @@ export function Chapter2Page({onNavigate}: Chapter2PageProps) {
   const chapter = cms.chapters.find((c) => c.id === 2) ?? cms.chapters[1];
   const isHidden = (blockId: string) => cms.hiddenBuiltInBlocks.includes(blockId);
 
-  const [freqGhz, setFreqGhz] = useState<number>(3.0);
-  const [voltage, setVoltage] = useState<number>(1.0);
+  const [freqGhz, setFreqGhz] = useState<number>(3.2);
+  const [voltage, setVoltage] = useState<number>(0.95);
   const [nodeNm, setNodeNm] = useState<number>(5);
 
   const dynamicIndex = Math.round(voltage * voltage * freqGhz * 32);
   const leakageIndex = Math.round((14 / Math.max(nodeNm, 2)) * Math.pow(voltage / 0.85, 2) * 18);
   const totalPowerIndex = dynamicIndex + leakageIndex;
+  const leakageShare = Math.round((leakageIndex / Math.max(totalPowerIndex, 1)) * 100);
+
+  const applyPreset = (v: number, f: number, n: number) => {
+    setVoltage(v);
+    setFreqGhz(f);
+    setNodeNm(n);
+  };
 
   const primaryStroke = isDark ? '#F4F4F5' : '#141416';
   const secondaryStroke = isDark ? '#A8A29E' : '#78716C';
@@ -49,7 +56,7 @@ export function Chapter2Page({onNavigate}: Chapter2PageProps) {
 
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-8">
+          <div className="space-y-8 lg:col-span-7">
             <section>
               <h2 className="font-display text-xl font-bold text-[#141416] dark:text-[#FFFFFF]">
                 {t(chapter.introHeading)}
@@ -68,6 +75,26 @@ export function Chapter2Page({onNavigate}: Chapter2PageProps) {
                   ? 'يتكوّن الترانزستور الحديث من بوابة تتحكم في مرور الإلكترونات عبر طبقة عازلة فائقة الرقّة. عند التصغير النانومتري، تصبح هذه الطبقة بسماكة بضع ذرات فقط، فتظهر ظاهرة النفق الكمومي (Quantum Tunneling) التي تسمح للإلكترونات بالتسرب حتى في حالة الإيقاف (OFF)، ما يحوّل جزءًا متزايدًا من الكهرباء إلى طاقة ساكنة مهدورة وحرارة مستمرة.'
                   : 'Modern transistors rely on an insulating gate dielectric only a few atoms thick. At single-digit nanometer scales, quantum tunneling allows electrons to leak across the barrier even when the transistor is switched OFF—turning electricity into wasted static power and continuous heat.'}
               </p>
+
+              {/* Quantum Tunneling Figure right next to section explanation */}
+              <div className="mt-5">
+                <DocumentaryFigure
+                  src="/images/quantum-leakage-diagram.jpg"
+                  alt={
+                    isAr
+                      ? 'توضيح فيزيائي لطبقة العزل النانومترية وظاهرة تسرب الإلكترونات'
+                      : 'Physical illustration of nanometer gate dielectric and electron leakage tunneling'
+                  }
+                  figureNumber={isAr ? 'شكل 2.2' : 'Fig. 2.2'}
+                  caption={
+                    isAr
+                      ? 'رسم توضيحي لبنية بوابة الترانزستور النانومتري وتسرّب الإلكترونات عبر الحاجز العازل الرقيق مما يرفع الطاقة الساكنة.'
+                      : 'Nanometer transistor gate stack illustrating how thin oxide barriers permit static electron leakage currents.'
+                  }
+                  source={isAr ? 'توثيق هندسي لفيزياء أشباه الموصلات' : 'Semiconductor Physics Archive'}
+                  aspectClass="aspect-[16/9]"
+                />
+              </div>
             </section>
 
             <section className="border-t border-[#E4E4E7] pt-7 dark:border-[#2D2D32]">
@@ -118,7 +145,7 @@ export function Chapter2Page({onNavigate}: Chapter2PageProps) {
             </section>
           </div>
 
-          <aside className="space-y-6 lg:col-span-4">
+          <aside className="space-y-6 lg:col-span-5">
             <DocumentaryFigure
               src={chapter.imageUrl}
               alt={t(chapter.imageCaption)}
@@ -132,14 +159,39 @@ export function Chapter2Page({onNavigate}: Chapter2PageProps) {
               <div className="border border-[#E4E4E7] bg-[#FFFFFF] p-5 dark:border-[#2D2D32] dark:bg-[#18181B]">
                 <h3 className="text-sm font-bold text-[#141416] dark:text-[#FFFFFF]">
                   {isAr
-                    ? 'نموذج تفاعلي: علاقة الجهد والتردد بالحرارة'
+                    ? 'نموذج تفاعلي: علاقة الجهد والتردد بالحرارة والتسرب'
                     : 'Physics Explorer: P ≈ C·V²·f + Leakage'}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
                   {isAr
-                    ? 'حرّك المؤشرات لملاحظة العلاقة بين الجهد الكهربائي والتردد ودقة التصنيع من جهة، والقدرة الديناميكية وتيارات التسرب من جهة أخرى.'
-                    : 'Adjust supply voltage, clock frequency, and lithography node to inspect dynamic switching power versus static leakage.'}
+                    ? 'اختر سيناريو جاهزًا أو حرّك المؤشرات لمقارنة القدرة الديناميكية بتيارات التسرب الساكنة.'
+                    : 'Pick a real historical preset or adjust voltage, clock frequency, and node geometry to compare dynamic power vs. static leakage.'}
                 </p>
+
+                {/* Historical Era Presets */}
+                <div className="mt-3 grid grid-cols-3 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => applyPreset(1.35, 3.8, 14)}
+                    className="min-h-[38px] border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-1.5 text-[11px] font-medium text-[#141416] hover:bg-[#F2F2F3] dark:border-[#2D2D32] dark:bg-[#111113] dark:text-[#F4F4F5] dark:hover:bg-[#222226]"
+                  >
+                    {isAr ? '2005 جدار حراري' : '2005 Wall'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => applyPreset(0.95, 3.2, 5)}
+                    className="min-h-[38px] border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-1.5 text-[11px] font-medium text-[#141416] hover:bg-[#F2F2F3] dark:border-[#2D2D32] dark:bg-[#111113] dark:text-[#F4F4F5] dark:hover:bg-[#222226]"
+                  >
+                    {isAr ? '5nm خادم حديث' : '5nm Server'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => applyPreset(0.75, 2.6, 3)}
+                    className="min-h-[38px] border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-1.5 text-[11px] font-medium text-[#141416] hover:bg-[#F2F2F3] dark:border-[#2D2D32] dark:bg-[#111113] dark:text-[#F4F4F5] dark:hover:bg-[#222226]"
+                  >
+                    {isAr ? '3nm GAAFET' : '3nm Node'}
+                  </button>
+                </div>
 
                 <div className="mt-4 space-y-3.5 text-xs">
                   <div>
@@ -191,8 +243,28 @@ export function Chapter2Page({onNavigate}: Chapter2PageProps) {
                   </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#E4E4E7] pt-3 text-center dark:border-[#2D2D32]">
-                  <div className="bg-[#FAFAFA] p-2 dark:bg-[#111113]">
+                {/* Proportional Heat Composition Bar */}
+                <div className="mt-4 border-t border-[#E4E4E7] pt-3 dark:border-[#2D2D32]">
+                  <div className="flex justify-between text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
+                    <span>{isAr ? 'توزيع الطاقة:' : 'Power Split:'}</span>
+                    <span className="font-mono tabular-nums">
+                      {100 - leakageShare}% {isAr ? 'تشغيل' : 'Dynamic'} · {leakageShare}% {isAr ? 'تسرب' : 'Leakage'}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 flex h-2.5 w-full overflow-hidden bg-[#F2F2F3] dark:bg-[#222226]" dir="ltr">
+                    <div
+                      style={{width: `${100 - leakageShare}%`}}
+                      className="bg-[#141416] dark:bg-[#F4F4F5] transition-all duration-200"
+                    />
+                    <div
+                      style={{width: `${leakageShare}%`}}
+                      className="bg-[#78716C] dark:bg-[#A8A29E] transition-all duration-200"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                  <div className="border border-[#E4E4E7] bg-[#FAFAFA] p-2 dark:border-[#2D2D32] dark:bg-[#111113]">
                     <span className="block text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
                       {isAr ? 'ديناميكية' : 'Dynamic'}
                     </span>
@@ -200,7 +272,7 @@ export function Chapter2Page({onNavigate}: Chapter2PageProps) {
                       {dynamicIndex}
                     </span>
                   </div>
-                  <div className="bg-[#FAFAFA] p-2 dark:bg-[#111113]">
+                  <div className="border border-[#E4E4E7] bg-[#FAFAFA] p-2 dark:border-[#2D2D32] dark:bg-[#111113]">
                     <span className="block text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
                       {isAr ? 'تسرب' : 'Leakage'}
                     </span>
@@ -208,7 +280,7 @@ export function Chapter2Page({onNavigate}: Chapter2PageProps) {
                       {leakageIndex}
                     </span>
                   </div>
-                  <div className="bg-[#FAFAFA] p-2 dark:bg-[#111113]">
+                  <div className="border border-[#E4E4E7] bg-[#FAFAFA] p-2 dark:border-[#2D2D32] dark:bg-[#111113]">
                     <span className="block text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
                       {isAr ? 'الحرارة الكلية' : 'Total Heat'}
                     </span>

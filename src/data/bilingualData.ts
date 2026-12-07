@@ -10,23 +10,59 @@ import type {
 export const BUILTIN_IMAGE_CATALOG = [
   {
     label: 'Enterprise Server Rack Aisle (Hero)',
-    url: '/src/assets/images/hero_server_rack_1796672225718.jpg',
+    url: '/images/hero-server-rack.jpg',
+  },
+  {
+    label: '1940s ENIAC Vacuum Tubes Rack',
+    url: '/images/era-vacuum-tubes.jpg',
+  },
+  {
+    label: 'Discrete Transistors & Ceramic IC',
+    url: '/images/era-transistor-ic.jpg',
   },
   {
     label: 'Silicon Wafer & Vintage IC Chip',
-    url: '/src/assets/images/timeline_silicon_wafer_1796672224854.jpg',
+    url: '/images/silicon-wafer.jpg',
+  },
+  {
+    label: 'Modern Multi-Die Chiplet Package',
+    url: '/images/era-modern-chiplet.jpg',
   },
   {
     label: 'Copper Heat-Pipe & Bare Processor Die',
-    url: '/src/assets/images/physics_die_heatsink_1796672224695.jpg',
+    url: '/images/physics-heatsink.jpg',
+  },
+  {
+    label: 'Quantum Tunneling & Oxide Leakage Diagram',
+    url: '/images/quantum-leakage-diagram.jpg',
   },
   {
     label: 'Data Center Cooling Corridor',
-    url: '/src/assets/images/datacenter_cooling_corridor_1796672225779.jpg',
+    url: '/images/datacenter-corridor.jpg',
+  },
+  {
+    label: 'Cloud Fiber Rack & Smartphone Demand',
+    url: '/images/chapter3-cloud-devices.jpg',
+  },
+  {
+    label: 'AI Data Center Compute Clusters',
+    url: '/images/datacenter-ai-clusters.jpg',
+  },
+  {
+    label: 'Open 2U Enterprise Server Chassis',
+    url: '/images/chapter4-server-chassis.jpg',
+  },
+  {
+    label: 'Liquid-Cooled Tensor Accelerator Module',
+    url: '/images/chapter5-tpu-accelerator.jpg',
   },
   {
     label: 'AI Compute Accelerator Card',
-    url: '/src/assets/images/gpu_tpu_accelerator_1796672224917.jpg',
+    url: '/images/gpu-tpu-accelerator.jpg',
+  },
+  {
+    label: 'Academic Monograph Hardware Archive',
+    url: '/images/academic-research-cover.jpg',
   },
 ] as const;
 
@@ -52,7 +88,7 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
     en: "This study investigates the tension between decades of transistor miniaturization—historically described by Moore's Law—and real-world electricity demand in enterprise servers and data centers, where quantum leakage and thermal limits now intersect with surging cloud and AI workloads.",
     ar: 'تستقصي هذه الدراسة العلاقة المعقدة بين التقدم الهندسي في تصغير الترانزستورات — وفق ما عُرف تاريخيًا بقانون مور — وبين الواقع الفعلي لاستهلاك الطاقة الكهربائية في الخوادم ومراكز البيانات الحديثة، حيث تتقاطع حدود الفيزياء الحرارية والكمية مع التسارع غير المسبوق في الطلب على الحوسبة السحابية والذكاء الاصطناعي.',
   },
-  heroImageUrl: '/src/assets/images/hero_server_rack_1796672225718.jpg',
+  heroImageUrl: '/images/hero-server-rack.jpg',
   heroImageCaption: {
     en: 'Enterprise server rack aisle housing high-density dual-socket compute nodes and structured power distribution.',
     ar: 'ممرات خوادم مؤسسية حديثة تضم وحدات معالجة عالية الكثافة وأنظمة توزيع طاقة وتبريد منظمة.',
@@ -168,7 +204,7 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: 'Energy efficiency in computing did not begin with modern microprocessors; it emerged through successive physical shifts in how logical bits (0/1) are switched. In a landmark 2011 IEEE Annals study, Jonathan Koomey and colleagues documented that computations per kilowatt-hour doubled roughly every 1.5–1.6 years from the 1940s until ~2000 before slowing as voltage scaling hit physical floors.',
         ar: 'لم تبدأ رحلة كفاءة الطاقة في الحوسبة مع المعالجات الدقيقة الحديثة، بل انطلقت منذ منتصف القرن العشرين عبر تحولات فيزيائية وهندسية متتابعة في طريقة تمثيل البت المنطقي (0 / 1). وفي دراسة مرجعية نُشرت في دورية IEEE Annals عام 2011، وثّق الباحث جوناثان كومي أن الكفاءة الكهربائية للحوسبة تضاعفت تاريخيًا كل نحو 1.5 إلى 1.6 سنة منذ الأربعينيات حتى مطلع الألفية الجديدة قبل أن تتباطأ لاحقًا.',
       },
-      imageUrl: '/src/assets/images/timeline_silicon_wafer_1796672224854.jpg',
+      imageUrl: '/images/silicon-wafer.jpg',
       imageCaption: {
         en: 'Etched modern silicon semiconductor wafer beside a classic ceramic dual-inline IC package.',
         ar: 'مقارنة بصرية بين شريحة سيليكون حديثة متعددة الدوائر ومعالج خزفي كلاسيكي يوضح الفارق في كثافة التكامل.',
@@ -206,7 +242,7 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: "In 1965, Gordon Moore observed that the number of components integrated economically onto a silicon die doubled roughly annually (revised to every two years in 1975). Unlike thermodynamic laws, Moore's Law is a historical industrial cadence—not a physical guarantee that scaling can continue indefinitely without severe thermal and quantum penalties.",
         ar: 'في عام 1965، لاحظ المهندس غوردون مور أن عدد المكونات التي يمكن نقشها اقتصاديًا على شريحة سيليكون يتضاعف تقريبًا كل عام، ثم عدّل تقديره عام 1975 ليصبح كل نحو عامين. من الضروري علميًا التمييز بين هذا الاتجاه الصناعي وبين قوانين الفيزياء الثابتة؛ فقانون مور ليس قانونًا طبيعيًا يضمن التضاعف إلى الأبد.',
       },
-      imageUrl: '/src/assets/images/physics_die_heatsink_1796672224695.jpg',
+      imageUrl: '/images/physics-heatsink.jpg',
       imageCaption: {
         en: 'Copper heat-pipe server heatsink next to an exposed processor die illustrating thermal density challenges.',
         ar: 'مشتت حراري نحاسي وألمنيومي عالي الكثافة بجوار رقاقة معالج؛ يجسد الحاجة المتصاعدة لتبديد الحرارة الناتجة عن ارتفاع كثافة الترانزستورات.',
@@ -244,7 +280,7 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: 'Although server efficiency improvements and virtualization helped keep global data center electricity near ~1% of world demand from 2010 to 2020, explosive growth in cloud services, mobile streaming, and generative AI between 2022 and 2025 has sharply accelerated overall facility electricity draw.',
         ar: 'رغم تحسّن كفاءة الخادم الواحد بين 2010 و2020، فإن القفزة المتسارعة في الحوسبة السحابية والبث عبر الهواتف الذكية والذكاء الاصطناعي التوليدي بين 2022 و2025 بدأت تدفع الطلب الكلي على الكهرباء في مراكز البيانات إلى مستويات متصاعدة.',
       },
-      imageUrl: '/src/assets/images/datacenter_cooling_corridor_1796672225779.jpg',
+      imageUrl: '/images/datacenter-corridor.jpg',
       imageCaption: {
         en: 'Enterprise data center aisle with perforated cooling floor tiles and structured overhead cabling.',
         ar: 'البنية التحتية لمراكز البيانات حيث تجتمع مئات الخوادم المتصلة لتلبية طلبات الحوسبة السحابية والذكاء الاصطناعي.',
@@ -282,7 +318,7 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: 'This chapter evaluates two standard 2U dual-socket enterprise servers tested under the same SPECpower_ssj2008 benchmark: the Dell PowerEdge R710 (August 2010) and the HPE ProLiant DL380 Gen11 (February 2023).',
         ar: 'اعتمد البحث خادمين حقيقيين من فئة 2U ثنائيي المقبس خضعا لنفس الاختبار المعياري SPECpower_ssj2008: خادم Dell PowerEdge R710 (أغسطس 2010) وخادم HPE ProLiant DL380 Gen11 (فبراير 2023).',
       },
-      imageUrl: '/src/assets/images/hero_server_rack_1796672225718.jpg',
+      imageUrl: '/images/chapter4-server-chassis.jpg',
       imageCaption: {
         en: 'Dual-socket 2U enterprise rack servers deployed inside high-density server cabinets.',
         ar: 'خوادم مؤسسية من فئة 2U ثنائية المقبس مثبتة داخل خزائن مراكز البيانات.',
@@ -320,7 +356,7 @@ export const DEFAULT_CMS_CONFIG: SiteCmsConfig = {
         en: 'As automatic voltage-scaling gains plateaued, hardware architects noticed that general-purpose CPUs spend substantial energy on branch prediction, control logic, and cache coherence. GPUs and TPUs reorganize silicon around massive parallelism and systolic matrix arithmetic to dramatically improve operations per watt in AI and scientific workloads—though never as a universal replacement for CPUs.',
         ar: 'مع تباطؤ المكاسب التلقائية من تصغير الترانزستور بعد نهاية تحجيم دينارد، اكتشف مهندسو الحوسبة أن جزءًا كبيرًا من طاقة المعالج المركزي (CPU) يُصرف على منطق التحكم وتوقع التفرعات البرمجية. وهنا برزت المعالجات المتخصصة مثل GPU وTPU لإعادة تنظيم السيليكون حول التوازي ومصفوفات الضرب والجمع، مع بقاء الـ CPU أساسيًا للمهام العامة.',
       },
-      imageUrl: '/src/assets/images/gpu_tpu_accelerator_1796672224917.jpg',
+      imageUrl: '/images/chapter5-tpu-accelerator.jpg',
       imageCaption: {
         en: 'Enterprise compute accelerator card featuring dense anodized heatsink fins and PCIe interconnect.',
         ar: 'وحدة تسريع حاسوبية مصممة للمعالجة المتوازية الكثيفة داخل الخوادم مع مشتت حراري معدني.',
@@ -470,6 +506,7 @@ export const TIMELINE_ERAS: TimelineEra[] = [
     yearMarker: 1946,
     period: {en: '1940s – Mid-1950s', ar: 'الأربعينيات – منتصف الخمسينيات'},
     title: {en: 'Era 1: Vacuum Tubes', ar: 'المرحلة الأولى: الصمامات المفرغة (Vacuum Tubes)'},
+    imageUrl: '/images/era-vacuum-tubes.jpg',
     componentScale: {
       en: 'Centimeters per individual glass tube (~2–4 cm diameter)',
       ar: 'سنتيمترات لكل صمام زجاجي منفرد (قطر 2–4 سم تقريبًا)',
@@ -501,6 +538,7 @@ export const TIMELINE_ERAS: TimelineEra[] = [
     yearMarker: 1959,
     period: {en: 'Mid-1950s – Mid-1960s', ar: 'منتصف الخمسينيات – منتصف الستينيات'},
     title: {en: 'Era 2: Discrete Transistors', ar: 'المرحلة الثانية: الترانزستور المنفصل (Discrete Transistors)'},
+    imageUrl: '/images/era-transistor-ic.jpg',
     componentScale: {
       en: 'Millimeters per solid-state discrete transistor',
       ar: 'ملليمترات لكل ترانزستور صلب (انخفاض هائل عن حجم الصمام)',
@@ -532,6 +570,7 @@ export const TIMELINE_ERAS: TimelineEra[] = [
     yearMarker: 1966,
     period: {en: '1960s – Early 1970s', ar: 'الستينيات – أوائل السبعينيات'},
     title: {en: 'Era 3: Integrated Circuits (ICs)', ar: 'المرحلة الثالثة: الدوائر المتكاملة (Integrated Circuits)'},
+    imageUrl: '/images/silicon-wafer.jpg',
     componentScale: {
       en: 'Micrometers on monolithic silicon dies (dozens to thousands of transistors)',
       ar: 'ميكرومترات على رقاقة سيليكون أحادية (من عشرات إلى آلاف الترانزستورات)',
@@ -563,6 +602,7 @@ export const TIMELINE_ERAS: TimelineEra[] = [
     yearMarker: 1985,
     period: {en: '1971 – Early 2000s', ar: '1971 – مطلع الألفية'},
     title: {en: 'Era 4: Microprocessors', ar: 'المرحلة الرابعة: المعالجات الدقيقة (Microprocessors)'},
+    imageUrl: '/images/academic-research-cover.jpg',
     componentScale: {
       en: '10 µm (10,000 nm) down to ~90–130 nm',
       ar: 'من 10 ميكرومتر (10,000 نانومتر) إلى نحو 90–130 نانومتر',
@@ -594,6 +634,7 @@ export const TIMELINE_ERAS: TimelineEra[] = [
     yearMarker: 2023,
     period: {en: '2005 – Present (2026)', ar: '2005 – اليوم (2026)'},
     title: {en: 'Era 5: Multi-Core, SoCs & Chiplet Architectures', ar: 'المرحلة الخامسة: المعالجات الحديثة ومتعددة الأنوية والشرائح (Chiplets & SoCs)'},
+    imageUrl: '/images/era-modern-chiplet.jpg',
     componentScale: {
       en: 'Advanced nanometer nodes (7 nm, 5 nm, 4 nm, 3 nm) with FinFET & GAAFET',
       ar: 'عقد تصنيع نانومترية متقدمة (7nm, 5nm, 4nm, 3nm) بهياكل FinFET وGAAFET',

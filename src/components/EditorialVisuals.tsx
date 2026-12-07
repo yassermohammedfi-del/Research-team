@@ -1,7 +1,8 @@
-import React, {useState} from 'react';
-import {Cpu} from 'lucide-react';
+import React, {useEffect, useState} from 'react';
+import {Cpu, Maximize2, X} from 'lucide-react';
 import {useAppContext} from '../context/AppContext.tsx';
 import type {CustomSection} from '../types/research.ts';
+import {resolveAssetUrl} from '../utils/routing.ts';
 
 interface DocumentaryFigureProps {
   src: string;
@@ -21,43 +22,109 @@ export function DocumentaryFigure({
   aspectClass = 'aspect-[4/3]',
 }: DocumentaryFigureProps) {
   const [hasError, setHasError] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const {language} = useAppContext();
   const isAr = language === 'ar';
+  const resolvedSrc = resolveAssetUrl(src);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [resolvedSrc]);
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomed(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [zoomed]);
 
   return (
-    <figure className="my-0">
-      <div
-        className={`relative overflow-hidden border border-[#E4E4E7] bg-[#F2F2F3] dark:border-[#2D2D32] dark:bg-[#222226] ${aspectClass}`}
-      >
-        {!hasError ? (
-          <img
-            src={src}
-            alt={alt}
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            onError={() => setHasError(true)}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-[#52525B] dark:text-[#A1A1AA]">
-            <Cpu className="h-8 w-8 text-[#141416] dark:text-[#F4F4F5]" />
-            <p className="text-sm font-medium text-[#141416] dark:text-[#F4F4F5]">{alt}</p>
-          </div>
-        )}
-      </div>
-      <figcaption className="mt-2.5 flex flex-col gap-1 border-b border-[#E4E4E7] pb-2.5 text-xs leading-relaxed text-[#52525B] dark:border-[#2D2D32] dark:text-[#A1A1AA]">
-        <div>
-          <span className="font-semibold text-[#141416] dark:text-[#FFFFFF]">{figureNumber} — </span>
-          <span>{caption}</span>
+    <>
+      <figure className="my-0">
+        <div
+          className={`group relative overflow-hidden border border-[#E4E4E7] bg-[#F2F2F3] dark:border-[#2D2D32] dark:bg-[#222226] ${aspectClass}`}
+        >
+          {!hasError && resolvedSrc ? (
+            <>
+              <img
+                src={resolvedSrc}
+                alt={alt}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                onError={() => setHasError(true)}
+                onClick={() => setZoomed(true)}
+                className="h-full w-full cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+              <button
+                type="button"
+                onClick={() => setZoomed(true)}
+                aria-label={isAr ? 'تكبير الصورة' : 'Inspect figure full size'}
+                className="absolute bottom-2.5 end-2.5 inline-flex items-center gap-1 border border-[#E4E4E7]/80 bg-[#FFFFFF]/90 px-2.5 py-1.5 text-[11px] font-medium text-[#141416] opacity-90 shadow-xs backdrop-blur-xs transition-opacity hover:opacity-100 dark:border-[#2D2D32] dark:bg-[#18181B]/90 dark:text-[#F4F4F5]"
+              >
+                <Maximize2 className="h-3 w-3" />
+                <span>{isAr ? 'تكبير' : 'Zoom'}</span>
+              </button>
+            </>
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-[#52525B] dark:text-[#A1A1AA]">
+              <Cpu className="h-8 w-8 text-[#141416] dark:text-[#F4F4F5]" />
+              <p className="text-sm font-medium text-[#141416] dark:text-[#F4F4F5]">{alt}</p>
+            </div>
+          )}
         </div>
-        {source && (
-          <span className="text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
-            {isAr ? 'المصدر: ' : 'Source: '}
-            {source}
-          </span>
-        )}
-      </figcaption>
-    </figure>
+        <figcaption className="mt-2.5 flex flex-col gap-1 border-b border-[#E4E4E7] pb-2.5 text-xs leading-relaxed text-[#52525B] dark:border-[#2D2D32] dark:text-[#A1A1AA]">
+          <div>
+            <span className="font-semibold text-[#141416] dark:text-[#FFFFFF]">{figureNumber} — </span>
+            <span>{caption}</span>
+          </div>
+          {source && (
+            <span className="text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
+              {isAr ? 'المصدر: ' : 'Source: '}
+              {source}
+            </span>
+          )}
+        </figcaption>
+      </figure>
+
+      {zoomed && !hasError && resolvedSrc && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={alt}
+          onClick={() => setZoomed(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#141416]/85 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[92vh] w-full max-w-4xl border border-[#2D2D32] bg-[#FFFFFF] p-3 sm:p-4 dark:bg-[#18181B]"
+          >
+            <div className="mb-2.5 flex items-center justify-between gap-4 border-b border-[#E4E4E7] pb-2 dark:border-[#2D2D32]">
+              <span className="text-xs font-semibold text-[#141416] dark:text-[#FFFFFF] truncate">
+                {figureNumber} — {caption}
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomed(false)}
+                aria-label={isAr ? 'إغلاق التكبير' : 'Close enlarged view'}
+                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center border border-[#E4E4E7] bg-[#FAFAFA] text-[#141416] hover:bg-[#F2F2F3] dark:border-[#2D2D32] dark:bg-[#222226] dark:text-[#F4F4F5]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="flex max-h-[76vh] items-center justify-center overflow-hidden bg-[#111113]">
+              <img
+                src={resolvedSrc}
+                alt={alt}
+                referrerPolicy="no-referrer"
+                className="max-h-[75vh] w-auto max-w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

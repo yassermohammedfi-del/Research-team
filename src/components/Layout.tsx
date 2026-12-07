@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {ChevronDown, Globe, Menu, Moon, Sun, X} from 'lucide-react';
 import {useAppContext} from '../context/AppContext.tsx';
 import type {AppRoute} from '../types/research.ts';
+import {buildRouteHref} from '../utils/routing.ts';
 
 interface LayoutProps {
   currentRoute: AppRoute;
@@ -53,7 +54,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 lg:gap-8 px-4 py-3 sm:px-6 lg:px-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
-            href="/"
+            href={buildRouteHref('/')}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('/');
@@ -70,7 +71,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
             className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]"
           >
             <a
-              href="/"
+              href={buildRouteHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('/');
@@ -117,7 +118,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
                       <a
                         key={chapter.id}
                         role="menuitem"
-                        href={chapter.route}
+                        href={buildRouteHref(chapter.route)}
                         onClick={(e) => {
                           e.preventDefault();
                           handleLinkClick(chapter.route);
@@ -147,7 +148,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
             </div>
 
             <a
-              href="/team"
+              href={buildRouteHref('/team')}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('/team');
@@ -162,7 +163,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
             </a>
 
             <a
-              href="/references"
+              href={buildRouteHref('/references')}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('/references');
@@ -352,7 +353,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
                 {visibleChapters.map((ch) => (
                   <li key={ch.id}>
                     <a
-                      href={ch.route}
+                      href={buildRouteHref(ch.route)}
                       onClick={(e) => {
                         e.preventDefault();
                         handleLinkClick(ch.route);
@@ -373,7 +374,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
               <ul className="mt-2.5 space-y-1.5 text-xs">
                 <li>
                   <a
-                    href="/"
+                    href={buildRouteHref('/')}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick('/');
@@ -385,7 +386,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
                 </li>
                 <li>
                   <a
-                    href="/team"
+                    href={buildRouteHref('/team')}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick('/team');
@@ -397,7 +398,7 @@ export function Layout({currentRoute, onNavigate, children}: LayoutProps) {
                 </li>
                 <li>
                   <a
-                    href="/references"
+                    href={buildRouteHref('/references')}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick('/references');

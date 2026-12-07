@@ -11,40 +11,45 @@ import {HomePage} from './pages/HomePage.tsx';
 import {ReferencesPage} from './pages/ReferencesPage.tsx';
 import {TeamPage} from './pages/TeamPage.tsx';
 import type {AppRoute} from './types/research.ts';
-
-const VALID_ROUTES: readonly AppRoute[] = [
-  '/',
-  '/chapter/1',
-  '/chapter/2',
-  '/chapter/3',
-  '/chapter/4',
-  '/chapter/5',
-  '/references',
-  '/team',
-  '/admin',
-];
-
-function normalizeRoute(pathname: string): AppRoute {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  return (VALID_ROUTES as readonly string[]).includes(clean) ? (clean as AppRoute) : '/';
-}
+import {buildRouteHref, normalizeRoute} from './utils/routing.ts';
 
 function AppRouter() {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
-    normalizeRoute(window.location.pathname),
+    normalizeRoute(window.location.pathname, window.location.hash, window.location.search),
   );
 
+  // Clean up ?p=/... SPA redirect query on GitHub Pages into a native history URL
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentRoute(normalizeRoute(window.location.pathname));
+    const params = new URLSearchParams(window.location.search);
+    const redirected = params.get('p');
+    if (redirected) {
+      const targetRoute = normalizeRoute(window.location.pathname, window.location.hash, window.location.search);
+      const cleanHref = buildRouteHref(
+        targetRoute,
+        window.location.hash ? window.location.hash.replace(/^#/, '') : undefined,
+      );
+      window.history.replaceState({}, '', cleanHref);
+      setCurrentRoute(targetRoute);
+    }
+  }, []);
+
+  useEffect(() => {
+    const syncFromLocation = () => {
+      setCurrentRoute(
+        normalizeRoute(window.location.pathname, window.location.hash, window.location.search),
+      );
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, []);
 
   const navigate = useCallback((route: AppRoute, hash?: string) => {
-    const targetUrl = hash ? `${route}#${hash}` : route;
-    if (window.location.pathname !== route || (hash && window.location.hash !== `#${hash}`)) {
+    const targetUrl = buildRouteHref(route, hash);
+    if (window.location.pathname + window.location.hash !== targetUrl) {
       window.history.pushState({}, '', targetUrl);
     }
     setCurrentRoute(route);

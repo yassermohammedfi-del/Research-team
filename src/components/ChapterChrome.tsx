@@ -1,6 +1,7 @@
 import {ArrowLeft, ArrowRight, Home, UserCheck} from 'lucide-react';
 import {useAppContext} from '../context/AppContext.tsx';
 import type {AppRoute} from '../types/research.ts';
+import {buildRouteHref} from '../utils/routing.ts';
 
 interface ChapterHeaderProps {
   chapterNumber: number;
@@ -19,7 +20,7 @@ export function ChapterHeader({chapterNumber, onNavigate}: ChapterHeaderProps) {
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#52525B] dark:text-[#A1A1AA]">
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href="/"
+              href={buildRouteHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
@@ -90,7 +91,7 @@ export function ChapterFooterNav({chapterNumber, onNavigate}: ChapterFooterNavPr
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-stretch">
         {prevChapter ? (
           <a
-            href={prevChapter.route}
+            href={buildRouteHref(prevChapter.route)}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(prevChapter.route);
@@ -113,7 +114,7 @@ export function ChapterFooterNav({chapterNumber, onNavigate}: ChapterFooterNavPr
           </a>
         ) : (
           <a
-            href="/"
+            href={buildRouteHref('/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
@@ -134,7 +135,7 @@ export function ChapterFooterNav({chapterNumber, onNavigate}: ChapterFooterNavPr
 
         {nextChapter ? (
           <a
-            href={nextChapter.route}
+            href={buildRouteHref(nextChapter.route)}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(nextChapter.route);
@@ -157,7 +158,7 @@ export function ChapterFooterNav({chapterNumber, onNavigate}: ChapterFooterNavPr
           </a>
         ) : (
           <a
-            href="/references"
+            href={buildRouteHref('/references')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/references');

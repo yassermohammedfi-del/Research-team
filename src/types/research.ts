@@ -86,6 +86,7 @@ export interface TimelineEra {
   yearMarker: number;
   period: LocalizedText;
   title: LocalizedText;
+  imageUrl?: string;
   componentScale: LocalizedText;
   representativeExample: LocalizedText;
   exampleSpecs: LocalizedText;

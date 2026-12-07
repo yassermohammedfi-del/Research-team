@@ -1,6 +1,7 @@
 import {ArrowLeft, ArrowRight, Home} from 'lucide-react';
 import {useAppContext} from '../context/AppContext.tsx';
 import type {AppRoute} from '../types/research.ts';
+import {buildRouteHref} from '../utils/routing.ts';
 
 interface TeamPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -16,7 +17,7 @@ export function TeamPage({onNavigate}: TeamPageProps) {
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-11 lg:px-8">
           <div className="flex items-center gap-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
             <a
-              href="/"
+              href={buildRouteHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
@@ -69,7 +70,7 @@ export function TeamPage({onNavigate}: TeamPageProps) {
                 <div className="flex justify-start md:justify-end md:col-span-2">
                   {targetChapter && !targetChapter.hidden && (
                     <a
-                      href={targetChapter.route}
+                      href={buildRouteHref(targetChapter.route)}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate(targetChapter.route);

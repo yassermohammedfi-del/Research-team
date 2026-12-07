@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import {ChapterFooterNav, ChapterHeader} from '../components/ChapterChrome.tsx';
 import {CustomSectionsBlock, DocumentaryFigure} from '../components/EditorialVisuals.tsx';
 import {useAppContext} from '../context/AppContext.tsx';
@@ -8,11 +9,51 @@ interface Chapter5PageProps {
   onNavigate: (route: AppRoute) => void;
 }
 
+const WORKLOAD_ADVISOR = [
+  {
+    id: 'os-db',
+    titleEn: 'OS, Web Servers & SQL Databases',
+    titleAr: 'أنظمة التشغيل، الويب، وقواعد البيانات',
+    winner: 'CPU',
+    tdp: '125 W – 350 W / socket',
+    reasonEn:
+      'Branch-heavy conditional logic, low-latency pointer chasing, and I/O orchestration fit large CPU cores with deep caches. GPUs and TPUs stall when threads diverge.',
+    reasonAr:
+      'الأحمال المعتمدة على التفرعات الشرطية وزمن الاستجابة المنخفض تتطلب أنوية CPU كبيرة وذاكرة Cache سريعة، بينما تتعطل أنوية GPU/TPU عند كثرة التفرعات.',
+  },
+  {
+    id: 'training',
+    titleEn: 'Deep Learning & Scientific Simulation',
+    titleAr: 'تدريب الشبكات العصبية والمحاكاة العلمية',
+    winner: 'GPU',
+    tdp: '350 W (PCIe) – 700 W (SXM)',
+    reasonEn:
+      'Thousands of parallel SIMT cores plus Tensor cores paired with broad CUDA/ROCm ecosystems deliver order-of-magnitude higher parallel FLOPs per watt than general CPUs.',
+    reasonAr:
+      'تجمع آلاف الأنوية المتوازية مع وحدات Tensor وبيئة CUDA/ROCm المرنة، مما يمنح قفزة هائلة في العمليات الحسابية لكل واط مقارنة بالمعالج المركزي.',
+  },
+  {
+    id: 'tensor-scale',
+    titleEn: 'Massive Matrix / Tensor Workloads (XLA)',
+    titleAr: 'ضرب المصفوفات الضخم في تعلم الآلة',
+    winner: 'TPU',
+    tdp: '200 W (v4) – 450 W (v5p)',
+    reasonEn:
+      'Systolic arrays stream matrix weights directly from ALU to ALU without repeated SRAM/DRAM fetches, maximizing matrix operations per watt inside compatible frameworks.',
+    reasonAr:
+      'تمرر المصفوفات الانقباضية البيانات مباشرة بين وحدات الحساب دون تكرار القراءة من الذاكرة، مما يقلل الطاقة المهدرة لكل عملية مصفوفات.',
+  },
+] as const;
+
 export function Chapter5Page({onNavigate}: Chapter5PageProps) {
   const {language, cms, t} = useAppContext();
   const isAr = language === 'ar';
   const chapter = cms.chapters.find((c) => c.id === 5) ?? cms.chapters[4];
   const isHidden = (blockId: string) => cms.hiddenBuiltInBlocks.includes(blockId);
+
+  const [selectedWorkloadId, setSelectedWorkloadId] = useState<string>('training');
+  const activeWorkload =
+    WORKLOAD_ADVISOR.find((w) => w.id === selectedWorkloadId) ?? WORKLOAD_ADVISOR[1];
 
   return (
     <div>
@@ -32,15 +73,69 @@ export function Chapter5Page({onNavigate}: Chapter5PageProps) {
                 ? 'بدلًا من الاعتماد فقط على تصغير الترانزستور لخفض الطاقة، تغيّر هذه المعالجات المعمارية نفسها بحيث تتوافق مع العمليات المطلوبة، مما يرفع العمليات الحسابية لكل واط في الذكاء الاصطناعي.'
                 : 'Instead of relying purely on shrinking transistor geometry, domain-specific accelerators match hardware silicon directly to tensor and vector math—boosting FLOPs per watt for AI while leaving general control flow to CPUs.'}
             </p>
+
+            {/* Interactive Workload Matcher */}
+            <div className="mt-7 border border-[#E4E4E7] bg-[#FFFFFF] p-5 dark:border-[#2D2D32] dark:bg-[#18181B]">
+              <h3 className="text-sm font-bold text-[#141416] dark:text-[#FFFFFF]">
+                {isAr
+                  ? 'مُختبِر المعمارية الأنسب حسب نوع العمل'
+                  : 'Interactive Architecture Matcher by Workload'}
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {WORKLOAD_ADVISOR.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedWorkloadId(item.id)}
+                    className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold border transition-colors ${
+                      selectedWorkloadId === item.id
+                        ? 'border-[#141416] bg-[#141416] text-[#FFFFFF] dark:border-[#F4F4F5] dark:bg-[#F4F4F5] dark:text-[#111113]'
+                        : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] hover:text-[#141416] dark:border-[#2D2D32] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    {isAr ? item.titleAr : item.titleEn}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-4 border-t border-[#E4E4E7] pt-3 dark:border-[#2D2D32]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-[#141416] dark:text-[#FFFFFF]">
+                    {isAr ? 'الاختيار الأكفأ طاقيًا: ' : 'Optimal Processor: '}
+                    <span className="font-mono underline underline-offset-4">{activeWorkload.winner}</span>
+                  </span>
+                  <span className="font-mono text-[#78716C] dark:text-[#A8A29E]" dir="ltr">
+                    TDP: {activeWorkload.tdp}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+                  {isAr ? activeWorkload.reasonAr : activeWorkload.reasonEn}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 space-y-6">
             <DocumentaryFigure
               src={chapter.imageUrl}
               alt={t(chapter.imageCaption)}
               figureNumber={isAr ? 'شكل 5.1' : 'Fig. 5.1'}
-              caption={t(chapter.imageCaption)}
+              caption={
+                isAr
+                  ? 'وحدة تسريع متخصصة مزودة بصفائح تبريد نحاسية للسوائل ومشتت مؤكسد للتعامل مع الكثافة الحرارية العالية.'
+                  : 'Liquid-cooled enterprise tensor/GPU accelerator module with copper cold plate channels and anodized heatsink fins.'
+              }
               source={isAr ? 'توثيق بصري لعتاد المسرّعات المؤسسية' : 'Enterprise Accelerator Hardware'}
+            />
+            <DocumentaryFigure
+              src="/images/gpu-tpu-accelerator.jpg"
+              alt={isAr ? 'بطاقة مسرّع حاسوبي للخوادم' : 'Server PCIe compute accelerator card'}
+              figureNumber={isAr ? 'شكل 5.2' : 'Fig. 5.2'}
+              caption={
+                isAr
+                  ? 'تصميم بطاقة مسرّع للخوادم عبر منفذ PCIe مخصص للمعالجة المتوازية الكثيفة.'
+                  : 'PCIe form-factor parallel compute accelerator engineered for dense server nodes.'
+              }
+              source={isAr ? 'أرشيف عتاد الخوادم' : 'Server Hardware Archive'}
             />
           </div>
         </div>
@@ -170,7 +265,7 @@ export function Chapter5Page({onNavigate}: Chapter5PageProps) {
         {!isHidden('ch5-synthesis') && (
           <section className="mt-12 border-y-2 border-[#141416] bg-[#F2F2F3] p-6 sm:p-9 dark:border-[#F4F4F5] dark:bg-[#18181B]">
             <p className="text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA]">
-              {isAr ? 'الخلاصة البحثية النهائية' : 'Final Research Synthesis'}
+              {isAr ? 'التقرير البحثي الموجز والخلاصة النهائية' : 'Brief Research Report & Final Synthesis'}
             </p>
             <h2 className="mt-1 font-display text-2xl font-bold text-[#141416] dark:text-[#FFFFFF]">
               {isAr ? 'الإجابة العلمية عن السؤال البحثي الرئيسي' : 'Answering the Primary Research Question'}

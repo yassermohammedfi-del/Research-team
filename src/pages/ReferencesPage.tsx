@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {ExternalLink, Home} from 'lucide-react';
 import {useAppContext} from '../context/AppContext.tsx';
 import type {AppRoute, ReferenceItem} from '../types/research.ts';
+import {buildRouteHref} from '../utils/routing.ts';
 
 interface ReferencesPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -34,7 +35,7 @@ export function ReferencesPage({onNavigate}: ReferencesPageProps) {
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-11 lg:px-8">
           <div className="flex items-center gap-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
             <a
-              href="/"
+              href={buildRouteHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
